@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>급상승 키워드 TOP 20</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: #fff;
+      padding: 24px;
+      color: #1a1a1a;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 24px;
+    }
+
+    .chart {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .label {
+      width: 100px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .bar-wrap {
+      flex: 1;
+      background: #f5f5f5;
+      border-radius: 4px;
+      height: 28px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 4px;
+      background: #f4a0b5;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      transition: width 0.4s ease;
+    }
+
+    .bar.top {
+      background: #e05c3a;
+    }
+
+    .bar-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .legend {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #888;
+      justify-content: center;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #f4a0b5;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>🚀 급상승 키워드 TOP 20</h2>
+  <p class="subtitle">전주 대비 검색량 상승률 기준</p>
+
+  <div class="chart" id="chart"></div>
+
+  <div class="legend">
+    <div class="legend-dot"></div>
+    상승률 (%)
+  </div>
+</div>
+
+<script>
+  const data = [
+    { label: '염주',         value: 202.6 },
+    { label: '문어괄사',     value: 183.1 },
+    { label: '괄사',         value: 179.7 },
+    { label: '여성여름청바지', value: 171.4 },
+    { label: '빵지순례',     value: 164.1 },
+    { label: '바디스크럽',   value: 161.5 },
+    { label: '가루',         value: 159.8 },
+    { label: '클리커',       value: 155.2 },
+    { label: '빵',           value: 150.9 },
+    { label: '크런치',       value: 146.4 },
+    { label: '져지',         value: 144.7 },
+    { label: '염주팔찌',     value: 141   },
+    { label: '화장품 정리함', value: 140.2 },
+    { label: '여름 롱슬리브', value: 139.6 },
+    { label: '비누 크런치',  value: 139.2 },
+    { label: '가나디 티셔츠', value: 139.1 },
+    { label: '단백질 쉐이크', value: 138.7 },
+    { label: '딸기',         value: 135.2 },
+    { label: '갸루 네일팁',  value: 135   },
+    { label: '여름 후드집업', value: 134.5 },
+  ];
+
+  const max = data[0].value;
+  const chart = document.getElementById('chart');
+
+  data.forEach((item, i) => {
+    const pct = (item.value / (max * 1.15)) * 100;
+    const isTop = i < 3;
+
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `
+      <div class="label">${item.label}</div>
+      <div class="bar-wrap">
+        <div class="bar ${isTop ? 'top' : ''}" style="width: ${pct}%">
+          <span class="bar-value">${item.value}%</span>
+        </div>
+      </div>
+    `;
+    chart.appendChild(row);
+  });
+</script>
+</body>
+</html>
